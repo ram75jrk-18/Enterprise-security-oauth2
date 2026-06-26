@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: week14-enterprise-security
+
+security:
+  jwt:
+    issuer: week14-auth-server
+    expiration-minutes: 60
+    secret: ${JWT_SECRET:CHANGE_ME_TO_A_64_CHARACTER_SECRET_KEY_FOR_PRODUCTION_123456}
+  encryption:
+    key: ${APP_ENCRYPTION_KEY:1234567890123456}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

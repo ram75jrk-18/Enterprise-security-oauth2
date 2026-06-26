@@ -1,0 +1,9 @@
+{
+  "info": {"name": "Week 14 Enterprise Security", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name": "Login User", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "http://localhost:8080/api/auth/login", "body": {"mode":"raw", "raw":"{\"username\":\"user\",\"password\":\"User@12345\"}"}}},
+    {"name": "Secure Profile", "request": {"method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "http://localhost:8080/api/secure/profile"}},
+    {"name": "Encrypt Data", "request": {"method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "url": "http://localhost:8080/api/secure/encrypt", "body": {"mode":"raw", "raw":"{\"plainText\":\"Sensitive payroll data\"}"}}},
+    {"name": "Admin Report", "request": {"method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "http://localhost:8080/api/secure/admin/report"}}
+  ]
+}
